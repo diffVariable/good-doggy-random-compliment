@@ -1,0 +1,442 @@
+/* ─── keyframes ──────────────────────────────────────────────── */
+
+@keyframes stamp-in {
+  0% {
+    transform: scale(0.88) rotate(-1deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.03) rotate(0.4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes quote-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes placeholder-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── page ───────────────────────────────────────────────────── */
+
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px 44px;
+  gap: 40px;
+  box-sizing: border-box;
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse 100% 55% at 15% 105%,
+      rgba(160, 98, 10, 0.13) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 80% 45% at 85% -5%,
+      rgba(232, 201, 154, 0.18) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 60% 60% at 50% 50%,
+      var(--bg) 40%,
+      transparent 100%
+    ),
+    var(--bg);
+}
+
+/* paper grain overlay */
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  background-image:
+    repeating-radial-gradient(
+      circle at 1px 1px,
+      rgba(107, 58, 10, 0.025) 1px,
+      transparent 0
+    ),
+    repeating-radial-gradient(
+      circle at 10px 7px,
+      rgba(200, 134, 10, 0.018) 1px,
+      transparent 0
+    ),
+    repeating-radial-gradient(
+      circle at 4px 14px,
+      rgba(61, 43, 31, 0.015) 1px,
+      transparent 0
+    );
+  background-size:
+    14px 14px,
+    22px 22px,
+    18px 18px;
+}
+
+.page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── header ─────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: fade-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.breed-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 11px 3px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+}
+
+.badge--pug {
+  color: var(--pug-mask);
+  background: rgba(232, 201, 154, 0.45);
+  border-color: var(--pug-biscuit);
+}
+
+.badge--golden {
+  color: var(--golden-deep);
+  background: rgba(200, 134, 10, 0.15);
+  border-color: var(--golden-honey);
+}
+
+.badge-heart {
+  font-size: 12px;
+  color: var(--golden-honey);
+  line-height: 1;
+}
+
+.title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 300;
+  font-size: clamp(72px, 14vw, 120px);
+  letter-spacing: 0.06em;
+  line-height: 0.9;
+  margin: 0;
+  color: var(--text-h);
+  text-align: center;
+  text-shadow:
+    1px 2px 0 rgba(61, 43, 31, 0.06),
+    0 4px 24px rgba(61, 43, 31, 0.08);
+}
+
+.subtitle {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-style: italic;
+  font-size: clamp(14px, 2.5vw, 17px);
+  color: var(--text);
+  letter-spacing: 0.01em;
+  opacity: 0.85;
+}
+
+/* ─── card ───────────────────────────────────────────────────── */
+
+.main {
+  width: 100%;
+  max-width: 620px;
+  animation: fade-in 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card {
+  position: relative;
+  background: #fffdf8;
+  border: 1px solid var(--pug-fawn);
+  border-radius: 3px;
+  padding: 52px 48px 44px;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 2px 0 var(--pug-biscuit),
+    0 6px 32px rgba(61, 43, 31, 0.1),
+    0 1px 4px rgba(61, 43, 31, 0.08);
+  animation: stamp-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    background: #221a13;
+    border-color: var(--golden-deep);
+    box-shadow:
+      0 2px 0 var(--golden-caramel),
+      0 6px 32px rgba(0, 0, 0, 0.35),
+      0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* washi tape strip */
+.card-tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 72px;
+  height: 26px;
+  border-radius: 2px;
+  background: rgba(200, 134, 10, 0.3);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 5px,
+    rgba(255, 255, 255, 0.18) 5px,
+    rgba(255, 255, 255, 0.18) 6px
+  );
+  box-shadow: 0 1px 3px rgba(61, 43, 31, 0.12);
+}
+
+/* photo-corner decorations */
+.card-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--pug-biscuit);
+  border-style: solid;
+  opacity: 0.6;
+}
+
+.card-corner--tl {
+  top: 8px;
+  left: 8px;
+  border-width: 1px 0 0 1px;
+}
+.card-corner--tr {
+  top: 8px;
+  right: 8px;
+  border-width: 1px 1px 0 0;
+}
+.card-corner--bl {
+  bottom: 8px;
+  left: 8px;
+  border-width: 0 0 1px 1px;
+}
+.card-corner--br {
+  bottom: 8px;
+  right: 8px;
+  border-width: 0 1px 1px 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card-corner {
+    border-color: var(--golden-caramel);
+  }
+  .card-tape {
+    background-color: rgba(160, 98, 10, 0.35);
+  }
+}
+
+/* ─── quote ──────────────────────────────────────────────────── */
+
+.quote {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-style: italic;
+  font-size: clamp(17px, 2.8vw, 22px);
+  line-height: 1.65;
+  color: var(--text-h);
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  border: none;
+  animation: quote-rise 0.4s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ─── placeholder ────────────────────────────────────────────── */
+
+.card-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.placeholder-paw {
+  font-size: 32px;
+  display: block;
+  animation: placeholder-float 3s ease-in-out infinite;
+}
+
+.placeholder-text {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+/* ─── stamp button ───────────────────────────────────────────── */
+
+.stamp-zone {
+  animation: fade-in 0.7s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stamp-btn {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--pug-mask);
+  background: var(--golden-honey);
+  border: none;
+  border-radius: 50px;
+  padding: 16px 36px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow:
+    0 3px 0 var(--golden-caramel),
+    0 6px 20px rgba(160, 98, 10, 0.25);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.stamp-btn:hover {
+  background: color-mix(in srgb, var(--golden-honey) 85%, white 15%);
+}
+
+.stamp-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 0 0 var(--golden-caramel),
+    0 2px 8px rgba(160, 98, 10, 0.2);
+}
+
+.stamp-btn:focus-visible {
+  outline: 2.5px solid var(--golden-amber);
+  outline-offset: 3px;
+}
+
+.stamp-icon {
+  font-size: 18px;
+  line-height: 1;
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  .stamp-btn {
+    color: var(--pug-mask);
+    background: var(--golden-amber);
+    box-shadow:
+      0 3px 0 var(--golden-deep),
+      0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .stamp-btn:hover {
+    background: color-mix(in srgb, var(--golden-amber) 85%, white 15%);
+  }
+}
+
+/* ─── footer ─────────────────────────────────────────────────── */
+
+.footer {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text);
+  opacity: 0.55;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: fade-in 0.7s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.footer-dot {
+  opacity: 0.5;
+}
+
+/* ─── responsive ─────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 40px 16px 32px;
+    gap: 28px;
+  }
+
+  .card {
+    padding: 44px 28px 36px;
+    min-height: 160px;
+  }
+
+  .stamp-btn {
+    font-size: 15px;
+    padding: 14px 28px;
+  }
+
+  .badge {
+    font-size: 10px;
+    padding: 3px 9px 2px;
+  }
+}
+
+@media (max-width: 380px) {
+  .card {
+    padding: 40px 20px 32px;
+  }
+
+  .breed-badges {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .badge-heart {
+    display: none;
+  }
+}
