@@ -1,16 +1,36 @@
-# React + Vite
+# 🐾 Good Doggy
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A random compliment generator for your dogs — built with love for Gus, Umi, and Clay.
 
-Currently, two official plugins are available:
+Press the button and get one of **500 handwritten compliments** ranging from pure heartfelt love to deeply nerdy tech puns (git commits, TypeScript errors, O(1) lookups — all dedicated to very good dogs).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- 500 compliments: love notes, good-dog classics, words they love (walk! treat! ball!), and tech easter eggs
+- Warm scrapbook aesthetic with a palette pulled from a fawn pug and a dark golden retriever
+- Stamp animation on every new compliment
+- Light and dark mode
+- Fully responsive
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+- React 19 + TypeScript
+- Vite 8
+- CSS custom properties (no UI library)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Running locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start dev server |
+| `npm run build` | Type-check + bundle |
+| `npm run typecheck` | TypeScript check only |
+| `npm run lint` | ESLint |
+| `npm run preview` | Preview production build |
